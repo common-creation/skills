@@ -97,7 +97,9 @@ chore: update dependencies to latest versions
 ## Step 3: Planモードでの提示
 
 **EnterPlanModeを使用**して、コミット計画をユーザーに提示する。  
-EnterPlanModeツールが存在しない場合は、コミット計画をユーザーに **メッセージ** で提示する。
+EnterPlanModeは遅延ロード（deferred tool）されている場合があるため、ツール一覧に無ければ
+まず `ToolSearch` で `select:EnterPlanMode,ExitPlanMode` を実行してスキーマを読み込むこと。
+ToolSearchでも見つからない場合のみ、コミット計画をユーザーに **メッセージ** で提示する。
 
 Planには以下を含める:
 
