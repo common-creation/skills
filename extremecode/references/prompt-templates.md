@@ -12,7 +12,7 @@ Devin と Codex に渡すプロンプトの雛形。`<...>` を埋めて使う�
 
 ---
 
-## 1. 調査（Devin, `--permission-mode auto`）
+## 1. 調査（Devin, `--permission-mode normal`）
 
 ```markdown
 # Task: Codebase reconnaissance (READ ONLY — do not edit any file)

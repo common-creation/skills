@@ -80,9 +80,9 @@ Phase 0 準備 → 1 要件と仕様 → 2 調査（委譲）→ 3 タスク細�
 タスクを分けるにはコードベースの構造を知る必要がある。ただし、自分で大量のファイルを読むと枠を浪費する。
 
 - ディレクトリ構成、`package.json` や `go.mod` などのマニフェスト、README 程度は自分で軽く見てよい。
-- それ以上の調査は Devin に読み取り専用で依頼する。`--permission-mode auto` は読み取り系ツールしか自動承認しないので、安全に調査させられる。
+- それ以上の調査は Devin に読み取り専用で依頼する。`--permission-mode normal` は読み取り系ツールしか自動承認しないので、安全に調査させられる。
   ```bash
-  devin --permission-mode auto --model swe-2.1 -p --prompt-file "$RUN_DIR/tasks/recon.md" < /dev/null > "$RUN_DIR/logs/recon.out" 2> "$RUN_DIR/logs/recon.err"
+  devin --permission-mode normal --model swe-2-1-xhigh -p --prompt-file "$RUN_DIR/tasks/recon.md" < /dev/null > "$RUN_DIR/logs/recon.out" 2> "$RUN_DIR/logs/recon.err"
   ```
   調査プロンプトでは「関連ファイルの一覧と役割、変更が必要な箇所、既存の命名規則やテストの置き場所とテストコマンド」を、**簡潔な箇条書き**で返すよう指定する。テンプレートは `references/prompt-templates.md` にある。
 - 調査結果から、ビルドやテストのコマンドを特定しておく。後で Codex に実行させるためである。
