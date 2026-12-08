@@ -7,7 +7,7 @@
 #   標準出力には終了コードと Devin の最終応答のみを出す（メインエージェントのトークン節約のため）。
 #
 # 環境変数:
-#   EXTREMECODE_DEVIN_MODEL       既定: swe-2-1-xhigh
+#   EXTREMECODE_DEVIN_MODEL       既定: swe-2-1-medium（Codex 指摘の修正タスクや難しいタスクでは swe-2-1-high を指定）
 #   EXTREMECODE_DEVIN_EXTRA_ARGS  追加引数（例: "--respect-workspace-trust false"）
 set -u
 
@@ -24,7 +24,7 @@ if [ ! -f "$prompt_file" ]; then
   exit 2
 fi
 
-model="${EXTREMECODE_DEVIN_MODEL:-swe-2-1-xhigh}"
+model="${EXTREMECODE_DEVIN_MODEL:-swe-2-1-medium}"
 # shellcheck disable=SC2206
 extra=(${EXTREMECODE_DEVIN_EXTRA_ARGS:-})
 
