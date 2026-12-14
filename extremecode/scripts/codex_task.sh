@@ -8,7 +8,8 @@
 #
 # 環境変数:
 #   EXTREMECODE_WORKER_MODEL       既定: gpt-6.3-astra
-#   EXTREMECODE_WORKER_EFFORT      既定: low（複雑なタスクや創造性が必要な UI の実装では high を指定）
+#   EXTREMECODE_WORKER_EFFORT      既定: low。high は SKILL.md の「モデルと effort の選択」の基準に当たるタスクだけ
+#                                  （作業量や手順の多さでは上げない）
 #   EXTREMECODE_WORKER_READONLY    1 なら読み取り専用（調査用）。read-only サンドボックス + 承認なしで、書き込みは確実に失敗する
 #   EXTREMECODE_WORKER_EXTRA_ARGS  exec サブコマンドへの追加引数（例: "--trust"）
 set -u
