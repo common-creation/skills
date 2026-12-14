@@ -1,18 +1,18 @@
 # プロンプトテンプレート
 
-Devin と Codex に渡すプロンプトの雛形。`<...>` を埋めて使う。
+ワーカー（Codex / GPT-6.3 Astra）とレビュアー（Codex / GPT-6.2 Sol）に渡すプロンプトの雛形。`<...>` を埋めて使う。
 受け手はこの会話を見ていないので、必要な文脈はすべて書き込む。
 英語でも日本語でもよいが、既存コードのコメントや命名の言語に合わせると出力が安定する。
 
 ## 目次
-1. 調査（Devin, 読み取り専用）
-2. 実装タスク（Devin）
-3. 修正タスク（Devin）
-4. レビュー（Codex）
+1. 調査（ワーカー, 読み取り専用）
+2. 実装タスク（ワーカー）
+3. 修正タスク（ワーカー）
+4. レビュー（レビュアー）
 
 ---
 
-## 1. 調査（Devin, `--permission-mode normal`）
+## 1. 調査（ワーカー, `EXTREMECODE_WORKER_READONLY=1`）
 
 ```markdown
 # Task: Codebase reconnaissance (READ ONLY — do not edit any file)
@@ -29,7 +29,7 @@ Map the parts of this repository relevant to that change.
 - Risks or ambiguities you noticed
 ```
 
-## 2. 実装タスク（Devin, `--permission-mode accept-edits`）
+## 2. 実装タスク（ワーカー）
 
 ```markdown
 # Task <ID>: <短いタイトル>
@@ -52,8 +52,8 @@ Other tasks are editing other files in parallel right now; touching them causes 
 <調査で分かった命名規則、エラー処理の流儀、参考にすべき既存ファイル>
 
 ## Constraints
-- You cannot run shell commands (builds/tests will be run by a separate reviewer). Write code that you are confident compiles; double-check imports and types by reading the relevant files.
-- Do not add dependencies unless stated here. If one is required, edit the manifest file and say so in your report.
+- Other tasks run in parallel in the same working tree. You may run read-only checks (typecheck, lint, tests scoped to your files) to verify your work, but do NOT run commands that change shared state: installing dependencies, code generation, migrations, or formatters over the whole repo. The full build and test run is done by a separate reviewer.
+- Do not add dependencies unless stated here. If one is required, edit the manifest file only (do not install) and say so in your report.
 - Do not refactor unrelated code.
 
 ## Done when
@@ -66,7 +66,7 @@ Other tasks are editing other files in parallel right now; touching them causes 
 - Concerns / assumptions: <anything the reviewer should double-check, or "none">
 ```
 
-## 3. 修正タスク（Devin, `--permission-mode accept-edits`）
+## 3. 修正タスク（ワーカー）
 
 ```markdown
 # Fix task <F<round>-<n>>: <短いタイトル>
@@ -85,14 +85,14 @@ Other tasks are editing other files in parallel right now; touching them causes 
 EDIT only these files.
 
 ## Constraints
-- You cannot run shell commands. Read related code carefully before editing.
+- Read related code carefully before editing. You may run read-only checks (typecheck, lint, scoped tests), but do NOT install dependencies, run code generation or migrations, or format the whole repo.
 - Fix only this finding; do not change unrelated behavior.
 
 ## Final report (short)
 - Files changed / what you changed / any remaining concern
 ```
 
-## 4. レビュー（Codex）
+## 4. レビュー（レビュアー）
 
 ```markdown
 # Review request
