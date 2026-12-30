@@ -1,0 +1,9 @@
+#!/bin/bash
+
+export ANTHROPIC_BASE_URL=https://ollama.com
+export ANTHROPIC_AUTH_TOKEN="$OLLAMA_CLOUD_API_KEY"
+export ANTHROPIC_API_KEY=""
+export CLAUDE_CODE_AUTO_COMPACT_WINDOW="400000"
+MODEL=${MODEL:-"deepseek-v4.1-flash"}
+
+exec claude --model $MODEL "$@"

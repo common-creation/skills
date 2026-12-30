@@ -1,6 +1,7 @@
 # プロンプトテンプレート
 
-ワーカー（Codex / GPT-6.3 Astra）とレビュアー（Codex / GPT-6.2 Sol）に渡すプロンプトの雛形。`<...>` を埋めて使う。
+ワーカー（既定は Claude Opus、`use-codex-worker` 併用時は Codex / GPT-6.3 Astra）とレビュアー（Codex / GPT-6.2 Sol）に渡すプロンプトの雛形。`<...>` を埋めて使う。
+実装・修正・調査のテンプレートは、どちらのワーカーでも共通である。
 受け手はこの会話を見ていないので、必要な文脈はすべて書き込む。
 英語でも日本語でもよいが、既存コードのコメントや命名の言語に合わせると出力が安定する。
 
@@ -12,7 +13,7 @@
 
 ---
 
-## 1. 調査（ワーカー, `EXTREMECODE_WORKER_READONLY=1`）
+## 1. 調査（ワーカー, 読み取り専用で起動する）
 
 ```markdown
 # Task: Codebase reconnaissance (READ ONLY — do not edit any file)
